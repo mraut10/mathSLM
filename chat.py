@@ -26,7 +26,7 @@ while True:
         continue
     ids=tokenizer.encode_ordinary(prompt)
     x=torch.tensor([ids],dtype=torch.long,device=device)
-    output=model.generate(x,max_new_tokens=10)
+    output=model.generate(x,max_new_tokens=400)
     generated_ids=output[0,len(ids):].tolist()
     response=tokenizer.decode(generated_ids)
     print("AxiomGPT: ", response)

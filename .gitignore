@@ -1,0 +1,22 @@
+# Exclude all training datasets
+data/
+
+# Exclude intermediate checkpoints
+checkpoints/*
+!checkpoints/best.pt
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Training logs
+training.log
+data/
+checkpoints/*
+!checkpoints/best.pt
+__pycache__/
+*.pyc
+training.log
+core
+core.*
+.env
