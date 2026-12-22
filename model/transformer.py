@@ -87,15 +87,18 @@ class GPT(nn.Module):
 
         return logits,loss
     
+    
     @torch.no_grad()
-    def generate(self,input,max_new_tokens):
-        # input is of shape B,C here, the current context length 
+    def generate(self,input,eos_id):
         self.eval()
-        for i in range(max_new_tokens):
+        while True:
             logits,loss=self.forward(input[:, -self.context_length:])
-            probs=F.softmax(logits[-1,: ],dim=-1)
+            probs=F.softmax(logits[-1,:],dim=-1)
             next=torch.multinomial(probs,num_samples=1)
+            if next.item()==eos_id:
+                break
             input=torch.cat((input,next.view(1,1)),dim=1)
-        self.train() 
+        self.train()
         return input
+        
 

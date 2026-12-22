@@ -10,6 +10,10 @@ device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is
 tokenizer = Tokenizer()
 tokenizer.load(ROOT / "tokenizer" / "tokenizer.pkl")
 
+user_id=tokenizer.special_tokens["<|user|>"]
+assistant_id=tokenizer.special_tokens["<|assistant|>"]
+eos_id=tokenizer.special_tokens["<|endoftext|>"]
+
 checkpoint = torch.load(ROOT / "checkpoints" / "best.pt", map_location=device, weights_only=True)
 
 model = GPT(checkpoint["vocab_size"], checkpoint["n_embd"], checkpoint["n_head"], checkpoint["context_length"], checkpoint["n_layer"], checkpoint["dropout"]).to(device)
@@ -24,9 +28,9 @@ while True:
         break
     if not prompt.strip():
         continue
-    ids=tokenizer.encode_ordinary(prompt)
+    ids=[user_id]+tokenizer.encode_ordinary(prompt.strip())+[eos_id,assistant_id]
     x=torch.tensor([ids],dtype=torch.long,device=device)
-    output=model.generate(x,max_new_tokens=400)
+    output=model.generate(x,eos_id)
     generated_ids=output[0,len(ids):].tolist()
     response=tokenizer.decode(generated_ids)
-    print("AxiomGPT: ", response)
+    print("mathSLM: ", response)
