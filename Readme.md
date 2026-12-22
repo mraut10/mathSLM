@@ -3,13 +3,10 @@
 A small language model built from scratch in PyTorch to explore the fundamentals of language modeling, mathematical reasoning, and intelligence.
 
 ## Current Status
-Pretraining has been completed. The current checkpoint is a base language
-model, not an instruction-tuned chatbot. It can generate text and
-mathematical expressions but does not yet demonstrate reliable
+Pretraining and supervised finetuning has been completed. The model can generate text and act as a chat bot but  does not yet demonstrate reliable
 mathematical reasoning or instruction following.
 
 Next steps:
--Supervised Finetuning
 -Reinforcement Learning 
 
 
@@ -19,6 +16,7 @@ Next steps:
 - Decoder-only Transformer architecture
 - Multi-head self-attention
 - Training and checkpoint management
+- finetuning 
 - text generation from chat.py
 
 ## Project Structure
