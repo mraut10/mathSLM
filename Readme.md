@@ -59,5 +59,21 @@ Run inference:
 ```bash
 python3 chat.py
 ```
+## Training Data
+
+Pretraining: 5 GB corpus from FineMath-4+ (2 GB), OpenWebMath (1.2 GB), FineWeb-Edu (0.8 GB), and FineWeb (1 GB).
+
+Total corpus: 1.608B tokens
+Training split: 1.579B tokens
+Validation split: 29.3M tokens
+Tokens processed: ~2.7B
+Tokenizer: Custom byte-level BPE, 5,000 vocabulary
+Context length: 256 tokens
+Hardware: Single NVIDIA RTX 4090 (24 GB)
+Throughput: ~40,000 tokens/sec
+
+Supervised Fine-Tuning (SFT): Mathematical problem-solving, reasoning, general knowledge, instruction-following, and everyday conversations. Planned sources include Orca-Math, MetaMathQA, SmolTalk, and OpenHermes 2.5.
+
+SFT configuration: 3 epochs, batch size 32, AdamW optimizer, cosine learning rate decay (2e-5 to 2e-6), and assistant-only cross-entropy loss. Original architecture and tokenizer retained.
 
 An ongoing learning and research project with the primary purpose of understanding reasoning and language modeling. 
